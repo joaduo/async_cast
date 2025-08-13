@@ -20,7 +20,7 @@ def long_description():
 setup(
   name = name,
   py_modules=[name],
-  version = '0.6.1',
+  version = '0.6.2',
   description = 'Cast an async function to blocking function and viceversa. Also use threads pools if needed.',
   long_description=long_description(),
   long_description_content_type='text/x-rst',
@@ -29,5 +29,5 @@ setup(
   license='MIT',
   url = 'https://github.com/joaduo/'+name,
   keywords = ['asyncio', 'async', 'sync', 'casting', 'threads'],
-  install_requires=[],
+  install_requires=['six'],
 )
