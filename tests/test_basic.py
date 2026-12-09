@@ -21,6 +21,7 @@ def block_func(num, msg=''):
 
 async def main_async():
     assert await async_func(3) == 3
+    assert await async_func.async_(12) == 12
     assert await block_func.async_(4) == 4
     with thread_pool(4):
         t = block_func.async_thread(5)
@@ -38,6 +39,7 @@ def test_async_cast():
     # Run synchronic
     assert async_func.blocking(1) == 1
     assert block_func(2) == 2
+    assert block_func.blocking(11) == 11
     asyncio.run(main_async())
 
 
