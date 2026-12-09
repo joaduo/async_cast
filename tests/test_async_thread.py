@@ -4,19 +4,18 @@ Copyright (c) 2021, Joaquin G. Duo
 
 Code Licensed under MIT License. See LICENSE file.
 """
-from async_cast import async_thread, thread_pool
 import asyncio
+
+from async_cast import async_thread, thread_pool
 
 
 @async_thread
 async def async_func(num, msg=''):
-    print(f'Calling:async_func({num} msg:{msg})')
     return num
 
 
 @async_thread
 def block_func(num, msg=''):
-    print(f'Calling:block_func({num} msg:{msg})')
     return num
 
 

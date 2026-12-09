@@ -4,25 +4,24 @@ Copyright (c) 2021, Joaquin G. Duo
 
 Code Licensed under MIT License. See LICENSE file.
 """
-from async_cast import also_blocking, also_async, thread_pool
 import asyncio
+
+from async_cast import also_async, also_blocking, thread_pool
 
 
 @also_blocking
 async def async_func(num, msg=''):
-    print(f'Calling:async_func({num} msg:{msg})')
     return num
 
 
 @also_async
 def block_func(num, msg=''):
-    print(f'Calling:block_func({num} msg:{msg})')
     return num
 
 
 async def main_async():
-    await async_func(3)
-    await block_func.async_(4)
+    assert await async_func(3) == 3
+    assert await block_func.async_(4) == 4
     with thread_pool(4):
         t = block_func.async_thread(5)
         r = await block_func.async_thread(6)
@@ -37,8 +36,8 @@ async def main_async():
 
 def test_async_cast():
     # Run synchronic
-    async_func.blocking(1)
-    block_func(2)
+    assert async_func.blocking(1) == 1
+    assert block_func(2) == 2
     asyncio.run(main_async())
 
 
