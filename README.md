@@ -1,8 +1,9 @@
 # async_cast
 
-[![.github/workflows/tests.yml](https://github.com/joaduo/async_cast/actions/workflows/tests.yml/badge.svg)](https://github.com/joaduo/async_cast/actions/workflows/tests.yml)
+[![tests](https://github.com/joaduo/async_cast/actions/workflows/tests.yml/badge.svg)](https://github.com/joaduo/async_cast/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/async-cast)](https://pypi.org/project/async-cast/)
 
-Cast async function to blocking and viceversa. (works on python 3.7 and up)
+Cast async function to blocking and viceversa. (works on python 3.11 and up)
 Also run functions in threads, whether async or blocking.
 
 ## Why `async_cast`?
@@ -23,7 +24,17 @@ https://pypi.org/project/async-cast/
 pip install -U async-cast
 ```
 
+or with [uv](https://docs.astral.sh/uv/):
+
+```
+uv add async-cast
+```
+
 The package is a single module that you can easily audit. 
+
+> **Known limitation:** `.blocking()` / `to_blocking()` cannot be called from
+> inside a running event loop in the same thread (`asyncio.run()` raises
+> `RuntimeError`). Use `.async_()` / `to_async()` when already inside async code.
 
 ## Decorator: casting `async` function to a blocking function
 

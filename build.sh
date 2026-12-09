@@ -1,21 +1,9 @@
 #!/bin/bash
-if ! pandoc --from=markdown --to=rst --output=README README.md ; then
-    echo "pandoc command failed. Copying file without RST conversion"
-    cp README.md README
-fi
+set -euo pipefail
 
-app="async_cast"
+uv build
+uvx twine check dist/*
 
-if ls dist/$app\-*.tar.gz > /dev/null ; then
-    rm dist/$app\-*.tar.gz
-fi
-
-if ! type twine > /dev/null ; then
-    sudo pip3 install twine
-fi
-
-python3 setup.py sdist && twine check dist/$app\-*.tar.gz
-
-pkg=`ls dist/$app\-*.tar.gz`
 echo
-echo "upload with: twine upload $pkg"
+echo "Upload with: uv publish dist/*"
+echo "(requires UV_PUBLISH_TOKEN or trusted publishing configured on PyPI)"
