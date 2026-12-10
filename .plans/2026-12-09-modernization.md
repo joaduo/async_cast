@@ -1,7 +1,8 @@
 # Plan: Modernización de `async_cast`
 
 Fecha: 2026-12-09
-Estado: pendiente
+Estado: implementado (5 commits en main, tag v0.7.0 local sin push;
+publicación a PyPI pendiente — la hará el usuario manualmente)
 
 Renovación completa del proyecto: migrar packaging a `pyproject.toml` + `uv`,
 subir el Python mínimo a 3.11, actualizar el CI de GitHub Actions (y el badge
